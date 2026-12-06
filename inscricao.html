@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscrição | Fortalecimento Matrimonial</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f7f7f5;color:#4d5661}
+.container{max-width:900px;margin:auto;padding:40px}
+h1,h2{font-family:Georgia;color:#2f3c4c}
+.card{background:white;padding:30px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,0.08);margin-bottom:30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+border-radius:14px;
+border:1px solid rgba(0,0,0,0.08);
+font-size:15px;
+}
+
+input:focus,textarea:focus,select:focus{
+outline:none;
+border-color:#3f79a8;
+box-shadow:0 0 0 3px rgba(63,121,168,0.1);
+}
+
+textarea{min-height:120px}
+
+.gift-toggle{display:flex;gap:10px;align-items:center}
+.gift-toggle input{width:auto;padding:0}
+
+.btn{
+margin-top:20px;
+padding:16px;
+border:none;
+border-radius:30px;
+background:#3f79a8;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+box-shadow:0 12px 25px rgba(63,121,168,0.25);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Inscrição no Forta Portugal</h1>
+
+<div class="card" style="background:linear-gradient(90deg, rgba(246,239,230,0.6), rgba(221,236,248,0.4)); border-top:3px solid #b79a76;">
+  <h2>Que alegria receber-vos!</h2>
+
+  <p style="margin-top:12px;">
+    É com grande entusiasmo que vos acolhemos no <strong>1.º Fortalecimento Matrimonial em Portugal</strong>.
+  </p>
+
+  <p style="margin-top:12px;">
+    <strong>Data:</strong> 9 a 11 de abril de 2027<br>
+    <strong>Local:</strong> Centro de Espiritualidade Francisco e Jacinta Marto, Fátima
+  </p>
+  <p>O valor da participação neste fim de semana do Fortalecimento Matrimonial é de <strong>280 € por casal</strong>.</p>
+</div>
+
+<div class="card" style="border-top:3px solid #b79a76;">
+<h2>Informações importantes</h2>
+
+<p>Após confirmação da vaga, a equipa enviará por email o prazo e os dados para a transferência bancária. Indiquem os apelidos do casal no descritivo da transferência.</p>
+<p>Nos cancelamentos até 15 dias antes do encontro em que se aplique uma penalização, são deduzidos <strong>30 €</strong> ao montante a devolver.</p>
+
+<p><strong>Email:</strong> <a href="mailto:geral@fortalecimentomatrimonial.com?subject=Interesse%20no%20Fortalecimento%20Matrimonial">geral@fortalecimentomatrimonial.com</a></p>
+</div>
+
+<div class="card">
+
+<fieldset class="tipo-pedido">
+  <legend>Como querem participar?</legend>
+  <label class="gift-toggle"><input type="radio" name="tipo_pedido" value="participacao" checked> Queremos inscrever-nos</label>
+  <label class="gift-toggle"><input type="radio" name="tipo_pedido" value="oferta"> Pretendemos oferecer esta inscrição</label>
+</fieldset>
+
+<form id="form" name="inscricao-forta" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="inscricao-forta">
+
+<p style="display:none;">
+<label>Não preencher: <input name="bot-field"></label>
+</p>
+
+<h2>Formulário</h2>
+
+<h3>Dados ELA</h3>
+<div class="grid">
+<input type="text" name="nome_ela" placeholder="Nome" required>
+<input type="email" name="email_ela" placeholder="Email" required>
+<input type="tel" name="tel_ela" placeholder="Telemóvel" required>
+<input type="date" name="nascimento_ela">
+</div>
+
+<h3>Dados ELE</h3>
+<div class="grid">
+<input type="text" name="nome_ele" placeholder="Nome" required>
+<input type="email" name="email_ele" placeholder="Email" required>
+<input type="tel" name="tel_ele" placeholder="Telemóvel" required>
+<input type="date" name="nascimento_ele">
+</div>
+
+<h3>Morada</h3>
+<input type="text" name="morada" placeholder="Morada completa">
+
+<div class="grid">
+<input type="text" name="cidade" placeholder="Cidade">
+<input type="text" name="cp" placeholder="Código Postal">
+</div>
+
+<h3>Casamento</h3>
+<input type="date" name="data_casamento" id="data_casamento" required>
+
+<h3>Informação</h3>
+<input type="number" name="filhos" placeholder="Número de filhos">
+
+<select name="igreja">
+<option value="">Participam em atividade apostólica?</option>
+<option>Não</option>
+<option>Sim</option>
+</select>
+
+<input type="text" name="atividade" placeholder="Se sim, qual?">
+
+<select name="como">
+<option value="">Como conheceram o Forta?</option>
+<option>Amigos</option>
+<option>Paróquia</option>
+<option>Redes sociais</option>
+<option>Outro</option>
+</select>
+
+<h3>Pessoa para contacto durante o fim de semana</h3>
+
+<div class="grid">
+  <input type="text" name="contacto_nome" placeholder="Nome">
+  <input type="text" name="contacto_relacao" placeholder="Relação (filho, irmão, amigo, outro)">
+</div>
+
+<div class="grid">
+  <input type="tel" name="contacto_tel" placeholder="Telemóvel">
+  <input type="email" name="contacto_email" placeholder="Email">
+</div>
+
+<!-- NOVO CAMPO -->
+<h3>Necessidades especiais</h3>
+<textarea name="necessidades" placeholder="Alimentação, mobilidade, outras"></textarea>
+
+<!-- EXPECTATIVA -->
+<h3 style="font-weight:700;">Expectativa para o fim de semana</h3>
+<textarea name="expectativa" placeholder="Partilhem o que esperam viver neste encontro"></textarea>
+
+<div style="margin-top:20px;">
+  <label style="display:flex; gap:10px; align-items:flex-start;">
+    <input type="checkbox" required style="width:auto;">
+    <span>Aceito a política de proteção de dados</span>
+  </label>
+</div>
+
+<fieldset>
+  <legend>Pagamento e contacto</legend>
+  <label class="gift-toggle"><input type="radio" name="modalidade_pagamento" value="integral" required> Pagamento integral — 280 € por casal</label>
+  <label class="gift-toggle"><input type="radio" name="modalidade_pagamento" value="duas_prestacoes"> Pagamento em duas prestações — 140 € cada</label>
+  <label class="gift-toggle"><input type="radio" name="modalidade_pagamento" value="solidaria"> Inscrição solidária — 300 € por casal. O valor reverte a favor de um casal.</label>
+  <label class="gift-toggle"><input type="radio" name="modalidade_pagamento" value="contacto"> Pretendemos que a equipa nos contacte</label>
+</fieldset>
+<button class="btn" type="submit">Enviar inscrição</button>
+<p id="estado-inscricao" role="status"></p>
+
+</form>
+
+<form id="form-oferta" name="oferta-forta" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="oferta-forta">
+  <p hidden><label>Não preencher <input name="bot-field"></label></p>
+  <fieldset id="campos-oferta" disabled>
+    <legend>Pedido de oferta</legend>
+    <p>A equipa enviará o voucher e as instruções de pagamento para o email de quem oferece. Para preservar a surpresa, o casal que recebe a oferta será contactado depois da entrega do voucher e com a vossa indicação.</p>
+    <h3>Casal que oferece</h3>
+    <label>Nomes do casal <input type="text" name="oferta_nome" required></label>
+    <label>Email <input type="email" name="oferta_email" autocomplete="email" required></label>
+    <label>Telemóvel <input type="tel" name="oferta_telemovel" autocomplete="tel" required></label>
+    <h3>Casal que recebe a oferta</h3>
+    <label>Nomes do casal <input type="text" name="casal_oferecido" required></label>
+    <label>Contacto do casal (facultativo) <input type="text" name="contacto_casal_oferecido" placeholder="Email ou telemóvel"></label>
+    <p><label class="gift-toggle"><input type="checkbox" required> Aceito a política de proteção de dados</label></p>
+    <fieldset>
+      <legend>Como pretendem pagar a oferta?</legend>
+      <label class="gift-toggle">
+        <input type="radio" name="oferta_modalidade_pagamento" value="integral" required>
+        Pagamento integral
+      </label>
+      <label class="gift-toggle">
+        <input type="radio" name="oferta_modalidade_pagamento" value="duas_prestacoes">
+        Pagamento em duas prestações
+      </label>
+    </fieldset>
+    <button class="btn" type="submit">Enviar pedido de oferta</button>
+    <p id="estado-oferta" role="status"></p>
+  </fieldset>
+</form>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function () {
+  if (typeof emailjs === "undefined") return;
+  emailjs.init("El6Myw4HJVkjrLmfl");
+})();
+
+function encode(data) {
+  return new URLSearchParams(data).toString();
+}
+
+const formulario = document.getElementById("form");
+const formularioOferta = document.getElementById("form-oferta");
+const camposOferta = document.getElementById("campos-oferta");
+const seletores = document.querySelectorAll('input[name="tipo_pedido"]');
+
+function atualizarTipoPedido() {
+  const oferta = seletores[1].checked;
+  formulario.hidden = oferta;
+  formularioOferta.hidden = !oferta;
+  camposOferta.disabled = !oferta;
+}
+
+seletores.forEach(seletor => seletor.addEventListener("change", atualizarTipoPedido));
+window.addEventListener("pageshow", atualizarTipoPedido);
+atualizarTipoPedido();
+
+const modelos = {
+  prioritario: "template_eji1y1d",
+  duasPrestacoes: "template_pki50z7",
+  apreciacao: "template_u1axjth",
+  ofertaIntegral: "template_2r0739z",
+  ofertaDuasPrestacoes: "template_yvrrb17",
+  solidaria: "template_z34s1fk"
+};
+
+function prepararEmail(dados) {
+  const pagamento = dados.get("modalidade_pagamento");
+  if (dados.get("form-name") === "oferta-forta") {
+    const faseado = dados.get("oferta_modalidade_pagamento") === "duas_prestacoes";
+    return {
+      modelo: faseado ? modelos.ofertaDuasPrestacoes : modelos.ofertaIntegral,
+      parametros: {
+        oferta_nome: dados.get("oferta_nome"),
+        oferta_email: dados.get("oferta_email"),
+        to_email: dados.get("oferta_email"),
+        casal_oferecido: dados.get("casal_oferecido"),
+        valor_pagamento: "280 € por casal",
+        valor_prestacao: "140 €",
+        prazo_primeira_prestacao: "5 dias após a receção deste email",
+        prazo_segunda_prestacao: "21 de março de 2027"
+      }
+    };
+  }
+
+  const casamento = dados.get("data_casamento");
+  const apreciacao = casamento >= "2018-01-01" || pagamento === "contacto";
+  const modelo = apreciacao ? modelos.apreciacao
+    : pagamento === "solidaria" ? modelos.solidaria
+    : pagamento === "duas_prestacoes" ? modelos.duasPrestacoes
+    : modelos.prioritario;
+
+  return {
+    modelo,
+    parametros: {
+      nome_ela: dados.get("nome_ela"),
+      nome_ele: dados.get("nome_ele"),
+      email_ela: dados.get("email_ela"),
+      email_ele: dados.get("email_ele"),
+      to_email: dados.get("email_ela"),
+      tel_ela: dados.get("tel_ela"),
+      tel_ele: dados.get("tel_ele"),
+      data_casamento: casamento,
+      necessidades: dados.get("necessidades") || "Nenhuma necessidade especial indicada",
+      valor_pagamento: pagamento === "solidaria" ? "300 € por casal" : "280 € por casal",
+      metodo_pagamento: "Transferência bancária",
+      valor_prestacao: "140 €",
+      prazo_primeira_prestacao: "5 dias após a receção deste email",
+      prazo_segunda_prestacao: "21 de março de 2027"
+    }
+  };
+}
+
+function tratarEnvio(form, estado) {
+  form.addEventListener("submit", async function(evento) {
+    evento.preventDefault();
+    const botao = form.querySelector('button[type="submit"]');
+    if (botao.disabled) return;
+    const dados = new FormData(form);
+    const email = prepararEmail(dados);
+    botao.disabled = true;
+    estado.textContent = "";
+    try {
+      const resposta = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encode(dados)
+      });
+      if (!resposta.ok) throw new Error("Falha ao registar o pedido.");
+      form.reset();
+      estado.textContent = "Recebemos o vosso pedido. A equipa dará seguimento por email.";
+      if (email.modelo) {
+        try {
+          await emailjs.send("service_6u714jq", email.modelo, email.parametros);
+        } catch (erro) {
+          estado.textContent = "Recebemos o vosso pedido. O email automático não pôde ser enviado. A equipa dará seguimento.";
+          console.error(erro);
+        }
+      }
+    } catch (erro) {
+      estado.textContent = "O pedido não foi registado. Tentem novamente.";
+      console.error(erro);
+    } finally {
+      botao.disabled = false;
+    }
+  });
+}
+
+tratarEnvio(formulario, document.getElementById("estado-inscricao"));
+tratarEnvio(formularioOferta, document.getElementById("estado-oferta"));
+</script>
+
+</body>
+</html>
